@@ -1,0 +1,16 @@
+{
+  "name": "pixel-frames",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Free 64×64 pixel art and animated GIFs for iDotMatrix and other LED pixel displays: static site, static JSON API and a Cloudflare Worker for random endpoints.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "samples": "node scripts/generate-samples.mjs",
+    "build": "node scripts/build.mjs",
+    "build:local": "node scripts/build.mjs --local",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/build.mjs --local && node scripts/serve.mjs",
+    "worker:deploy": "cd worker && npx wrangler deploy"
+  }
+}

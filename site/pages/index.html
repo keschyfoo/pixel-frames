@@ -1,0 +1,55 @@
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">64 × 64 · PNG &amp; GIF · free</p>
+      <h1>Pixel art for your<br><em>LED frame.</em></h1>
+
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search images or tags…" autocomplete="off" aria-label="Search">
+        </label>
+        <button class="btn" id="led-toggle" aria-pressed="true" title="Simulate the LED grid">▦ LED view</button>
+        <button class="btn primary" id="random">🎲 Random</button>
+      </div>
+      <ul class="tags" id="tags" aria-label="Filter by tag">
+{{TAGS}}
+      </ul>
+    </section>
+
+    <p class="status" id="status" aria-live="polite">{{COUNT}} images</p>
+    <ul class="grid" id="grid">
+{{GRID}}
+    </ul>
+
+    <section class="about">
+      <h2>Free 64×64 pixel art for iDotMatrix &amp; LED displays</h2>
+      <p>{{NAME}} is a free library of {{COUNT}} pixel art images, {{ANIMATED_COUNT}} of them animated GIFs. Each one is made at exactly 64×64 pixels, so it shows up pixel-perfect on iDotMatrix frames and other 64×64 LED matrix displays. Filter by tag, download PNG or GIF files, or fetch them automatically through the <a href="/api.html">free JSON API</a>, which includes a random endpoint.</p>
+    </section>
+  </main>
+
+  <dialog id="viewer" aria-labelledby="v-title">
+    <button class="close" id="v-close" aria-label="Close">×</button>
+    <div class="viewer">
+      <div class="frame"><img class="px" id="v-img" alt=""></div>
+      <div>
+        <p class="eyebrow" id="v-id"></p>
+        <h2 id="v-title"></h2>
+        <ul class="tags" id="v-tags"></ul>
+        <dl>
+          <dt>Size</dt><dd id="v-size"></dd>
+          <dt>Format</dt><dd id="v-format"></dd>
+          <dt>Author</dt><dd id="v-author"></dd>
+          <dt>Added</dt><dd id="v-added"></dd>
+        </dl>
+        <div class="actions">
+          <a class="btn primary" id="v-download" download>↓ Download</a>
+          <button class="btn" id="v-copy-img">Copy image URL</button>
+          <button class="btn" id="v-copy-api">Copy API URL</button>
+          <a class="btn" id="v-page">Permalink</a>
+        </div>
+        <p class="note">Free for personal use. Commercial use requires attribution: <span id="v-credit"></span> · <a href="/license.html">License</a></p>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>

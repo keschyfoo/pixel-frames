@@ -1,0 +1,18 @@
+# Cloudflare Worker for the dynamic random endpoints.
+# Deploy:  cd worker && npx wrangler deploy
+# Docs:    ../docs/DEPLOYMENT.md
+name = "pixelart-random"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# Only the random endpoints go through the Worker; the rest is served by GitHub Pages.
+routes = [
+  { pattern = "pixelart.foofoo.foo/api/v1/random*", zone_name = "foofoo.foo" },
+]
+
+[vars]
+IMAGES_URL = "https://pixelart.foofoo.foo/api/v1/images.json"
+
+[observability]
+enabled = true

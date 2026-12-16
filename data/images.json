@@ -1,0 +1,21 @@
+[
+  {"id": "sunset-mountains", "file": "sunset-mountains.png", "title": "Sunset Mountains", "tags": ["nature", "landscape", "sunset", "mountains", "retro"], "author": "Pixel Frames", "added": "2026-12-16"},
+  {"id": "night-city", "file": "night-city.png", "title": "Night City", "tags": ["city", "night", "moon", "stars", "skyline"], "author": "Pixel Frames", "added": "2026-12-16"},
+  {"id": "ocean-waves", "file": "ocean-waves.png", "title": "Ocean Waves", "tags": ["nature", "ocean", "water", "summer", "landscape"], "author": "Pixel Frames", "added": "2026-12-16"},
+  {"id": "pine-forest", "file": "pine-forest.png", "title": "Winter Pine Forest", "tags": ["nature", "forest", "trees", "winter", "snow", "landscape"], "author": "Pixel Frames", "added": "2026-12-16"},
+  {"id": "desert-cactus", "file": "desert-cactus.png", "title": "Desert Cactus", "tags": ["nature", "desert", "cactus", "plants", "landscape"], "author": "Pixel Frames", "added": "2026-12-16"},
+  {"id": "rainbow", "file": "rainbow.png", "title": "Rainbow", "tags": ["weather", "rainbow", "colorful", "sky"], "author": "Pixel Frames", "added": "2026-12-16"},
+  {"id": "smiley", "file": "smiley.png", "title": "Smiley", "tags": ["emoji", "smiley", "icon", "happy"], "author": "Pixel Frames", "added": "2026-12-16"},
+  {"id": "heart", "file": "heart.png", "title": "Heart", "tags": ["love", "heart", "icon", "valentine"], "author": "Pixel Frames", "added": "2026-12-16"},
+  {"id": "cat", "file": "cat.png", "title": "Ginger Cat", "tags": ["animals", "cat", "cute"], "author": "Pixel Frames", "added": "2026-12-16"},
+  {"id": "rocket", "file": "rocket.png", "title": "Rocket", "tags": ["space", "rocket", "stars", "retro"], "author": "Pixel Frames", "added": "2026-12-16"},
+  {"id": "pixel-alien", "file": "pixel-alien.png", "title": "Pixel Alien", "tags": ["space", "alien", "retro", "games"], "author": "Pixel Frames", "added": "2026-12-16"},
+  {"id": "pizza", "file": "pizza.png", "title": "Pizza Slice", "tags": ["food", "pizza", "icon"], "author": "Pixel Frames", "added": "2026-12-16"},
+  {"id": "coffee", "file": "coffee.png", "title": "Coffee Cup", "tags": ["food", "drink", "coffee", "morning"], "author": "Pixel Frames", "added": "2026-12-16"},
+  {"id": "potted-flower", "file": "potted-flower.png", "title": "Potted Flower", "tags": ["nature", "flower", "plants", "cute"], "author": "Pixel Frames", "added": "2026-12-16"},
+  {"id": "rolling-waves", "file": "rolling-waves.gif", "title": "Rolling Waves", "tags": ["animated", "nature", "ocean", "water", "summer", "sunset"], "author": "Pixel Frames", "added": "2026-12-17"},
+  {"id": "rocket-flight", "file": "rocket-flight.gif", "title": "Rocket Flight", "tags": ["animated", "space", "rocket", "stars", "retro"], "author": "Pixel Frames", "added": "2026-12-17"},
+  {"id": "rain-cloud", "file": "rain-cloud.gif", "title": "Rain Cloud", "tags": ["animated", "weather", "rain", "cloud"], "author": "Pixel Frames", "added": "2026-12-17"},
+  {"id": "cat-blink", "file": "cat-blink.gif", "title": "Blinking Cat", "tags": ["animated", "animals", "cat", "cute"], "author": "Pixel Frames", "added": "2026-12-17"},
+  {"id": "beating-heart", "file": "beating-heart.gif", "title": "Beating Heart", "tags": ["animated", "love", "heart", "valentine"], "author": "Pixel Frames", "added": "2026-12-17"}
+]

@@ -1,0 +1,79 @@
+  <main class="wrap">
+    <article class="prose">
+      <p class="eyebrow">Developers</p>
+      <h1>JSON API</h1>
+      <p>A free, read-only API with no key required. It is fast, cacheable and CORS-enabled. You can call it from scripts, apps, home automation or directly from the browser.</p>
+
+      <div class="callout"><p>Base URL: <code>{{SITE}}/api/v1</code></p></div>
+
+      <h2>Endpoints</h2>
+      <table>
+        <thead><tr><th>Endpoint</th><th>Returns</th></tr></thead>
+        <tbody>
+          <tr><td><code>GET /api/v1/random</code></td><td>A <strong>random image</strong>, new on every call</td></tr>
+          <tr><td><code>GET /api/v1/random-animated</code></td><td>A random <strong>animated GIF</strong></td></tr>
+          <tr><td><code>GET /api/v1/images.json</code></td><td>All images with metadata and download URL</td></tr>
+          <tr><td><code>GET /api/v1/images/{id}.json</code></td><td>A single image</td></tr>
+          <tr><td><code>GET /api/v1/tags.json</code></td><td>All tags with image count</td></tr>
+          <tr><td><code>GET /api/v1/tags/{tag}.json</code></td><td>All images with this tag, e.g. <code>tags/animated.json</code></td></tr>
+          <tr><td><code>GET /api/v1/daily.json</code></td><td>Image of the day, which changes once a day</td></tr>
+          <tr><td><code>GET /api/v1/index.json</code></td><td>API info and list of endpoints</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Random endpoints</h2>
+      <p>Both random endpoints accept these optional query parameters:</p>
+      <table>
+        <thead><tr><th>Parameter</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td><code>tag=space,retro</code></td><td>Only images that have <em>all</em> of these tags</td></tr>
+          <tr><td><code>animated=true|false</code></td><td>Only animated GIFs or only still PNGs (<code>/random</code> only)</td></tr>
+          <tr><td><code>redirect=1</code></td><td>Responds with a <code>302</code> redirect to the image file instead of JSON. This is handy for devices that can only load a URL.</td></tr>
+        </tbody>
+      </table>
+<pre><code>{{SITE}}/api/v1/random?tag=nature
+{{SITE}}/api/v1/random-animated?redirect=1</code></pre>
+      <p>If no image matches the filter, the endpoint responds with <code>404</code> and a JSON error. Responses are never cached.</p>
+
+      <h2>Image object</h2>
+<pre><code>{
+  "id": "cat-blink",
+  "title": "Blinking Cat",
+  "tags": ["animated", "animals", "cat", "cute"],
+  "author": "Pixel Frames",
+  "added": "2026-12-17",
+  "width": 64,
+  "height": 64,
+  "format": "gif",
+  "animated": true,
+  "frames": 12,
+  "url": "{{SITE}}/images/cat-blink.gif",
+  "preview": "{{SITE}}/previews/cat-blink.png",
+  "page": "{{SITE}}/art/cat-blink/",
+  "api": "{{SITE}}/api/v1/images/cat-blink.json",
+  "license": "{{LICENSE}}"
+}</code></pre>
+      <p><code>url</code> is the original 64×64 file. <code>preview</code> is a 512×512 PNG upscale (the first frame for GIFs).</p>
+
+      <h2>Examples</h2>
+      <p><strong>Shell</strong>: download a random animated GIF</p>
+<pre><code>curl -sL "{{SITE}}/api/v1/random-animated?redirect=1" -o frame.gif</code></pre>
+
+      <p><strong>JavaScript</strong></p>
+<pre><code>const res = await fetch('{{SITE}}/api/v1/random?tag=space');
+const img = await res.json();
+console.log(img.title, img.url);</code></pre>
+
+      <p><strong>Python</strong>: fetch a random image to send to your iDotMatrix</p>
+<pre><code>import json, urllib.request
+
+img = json.load(urllib.request.urlopen("{{SITE}}/api/v1/random?tag=nature"))
+ext = img["format"]
+urllib.request.urlretrieve(img["url"], f"frame.{ext}")
+print(f"Saved {img['title']} → frame.{ext}")
+# Now upload the file with your iDotMatrix app or library of choice.</code></pre>
+
+      <h2>Fair use</h2>
+      <p>Please cache list responses where you can. They only change when new images are added. Images served through the API fall under the same <a href="/license.html">license</a> as on the website.</p>
+    </article>
+  </main>

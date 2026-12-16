@@ -1,0 +1,14 @@
+{
+  "name": "Pixel Frames",
+  "tagline": "Free 64×64 pixel art for LED displays",
+  "description": "Free 64×64 pixel art and animated GIFs for iDotMatrix and other LED pixel displays. Browse by tag, download as PNG or GIF, or use the free JSON API with a random endpoint.",
+  "url": "https://pixelart.foofoo.foo",
+  "localUrl": "http://localhost:4173",
+  "size": 64,
+  "animatedTag": "animated",
+  "license": {
+    "id": "pixel-frames-license-1.0",
+    "summary": "Free for personal use. Commercial use requires attribution.",
+    "path": "/license.html"
+  }
+}
