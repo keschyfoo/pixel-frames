@@ -17,7 +17,9 @@ const IMAGES = join(ROOT, 'images');
 const API = join(DIST, 'api', 'v1');
 
 const config = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
-const meta = JSON.parse(readFileSync(join(ROOT, 'data', 'images.json'), 'utf8'));
+// Every data/*.json file is a list of image entries (images.json = hand-made, generated.json = scripts/samples).
+const DATA_FILES = readdirSync(join(ROOT, 'data')).filter((f) => f.endsWith('.json')).sort();
+const meta = DATA_FILES.flatMap((f) => JSON.parse(readFileSync(join(ROOT, 'data', f), 'utf8')).map((m, i) => ({ ...m, _src: `data/${f}[${i}]` })));
 const local = process.argv.includes('--local');
 const site = { ...config, url: (process.env.SITE_URL || (local ? config.localUrl : config.url)).replace(/\/+$/, '') };
 const SIZE = config.size;
@@ -39,7 +41,7 @@ function decode(file) {
 const ids = new Set();
 const used = new Set();
 for (const [i, img] of meta.entries()) {
-  const where = `data/images.json[${i}] (${img.id ?? '?'})`;
+  const where = `${img._src} (${img.id ?? '?'})`;
   for (const key of ['id', 'file', 'title', 'tags', 'author', 'added'])
     if (img[key] === undefined || img[key] === '') errors.push(`${where}: missing "${key}"`);
   if (img.id && !SLUG.test(img.id)) errors.push(`${where}: id must be lowercase-kebab-case`);
@@ -64,7 +66,7 @@ for (const [i, img] of meta.entries()) {
   img._d = d;
 }
 for (const f of readdirSync(IMAGES))
-  if (['.png', '.gif'].includes(extname(f).toLowerCase()) && !used.has(f)) errors.push(`images/${f}: has no entry in data/images.json`);
+  if (['.png', '.gif'].includes(extname(f).toLowerCase()) && !used.has(f)) errors.push(`images/${f}: has no entry in data/*.json`);
 
 for (const w of warnings) console.warn(`! ${w}`);
 if (errors.length) {

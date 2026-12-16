@@ -70,6 +70,17 @@ function lzwDecode(data, minCode, count) {
 
 /** Encode RGBA frames (opaque, ≤256 colors in total) as a looping GIF. delay in 1/100 s. */
 export function encodeGif(frames, w, h, delay = 10) {
+  // More than 256 colors? Fall back to a uniform 6×7×6 color cube.
+  const seen = new Set();
+  for (const f of frames) for (let i = 0; i < w * h && seen.size <= 256; i++) seen.add((f[i * 4] << 16) | (f[i * 4 + 1] << 8) | f[i * 4 + 2]);
+  if (seen.size > 256) {
+    const q = (v, n) => Math.round((Math.round((v / 255) * (n - 1)) * 255) / (n - 1));
+    frames = frames.map((f) => {
+      const o = new Uint8Array(f);
+      for (let i = 0; i < w * h; i++) { o[i * 4] = q(f[i * 4], 6); o[i * 4 + 1] = q(f[i * 4 + 1], 7); o[i * 4 + 2] = q(f[i * 4 + 2], 6); }
+      return o;
+    });
+  }
   const map = new Map(), pal = [];
   const indexed = frames.map((f) => {
     const ix = new Uint8Array(w * h);

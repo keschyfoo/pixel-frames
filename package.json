@@ -6,7 +6,7 @@
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {
-    "samples": "node scripts/generate-samples.mjs",
+    "samples": "node scripts/generate-samples.mjs && node scripts/samples/index.mjs",
     "build": "node scripts/build.mjs",
     "build:local": "node scripts/build.mjs --local",
     "serve": "node scripts/serve.mjs",

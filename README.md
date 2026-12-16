@@ -19,7 +19,7 @@ npm run dev        # build with local URLs + serve on http://localhost:4173 (inc
 | `npm run build:local` | Same, with `http://localhost:4173` URLs |
 | `npm run serve` | Serves `dist/` locally and emulates the Worker's random endpoints |
 | `npm run dev` | `build:local` + `serve` |
-| `npm run samples` | Regenerates the sample images in `images/` |
+| `npm run samples` | Regenerates the procedural images in `images/` (`scripts/generate-samples.mjs` + `scripts/samples/`) |
 | `npm run worker:deploy` | Deploys the Cloudflare Worker (needs `wrangler login`) |
 
 ## Adding an image
@@ -36,7 +36,8 @@ npm run dev        # build with local URLs + serve on http://localhost:4173 (inc
 
 ```
 images/              source images (exactly 64×64, PNG or GIF)
-data/images.json     metadata: id, title, tags, author, date
+data/images.json     metadata: id, title, tags, author, date (hand-made images)
+data/generated.json  metadata written by scripts/samples/ (every data/*.json is merged)
 site/pages/          page content (rendered into the layout at build time)
 site/public/         CSS + JS, copied as-is
 scripts/build.mjs    validation, pages, API, previews, sitemap, llms.txt → dist/
