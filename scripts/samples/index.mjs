@@ -9,7 +9,7 @@ import { encodeGif } from '../lib/gif.mjs';
 import { S } from './lib.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const MODULES = process.env.MODULES?.split(',') ?? ['effects', 'weather', 'emoji', 'animals', 'food', 'nature', 'space', 'icons', 'transport', 'sports', 'christmas', 'seasons', 'holidays', 'retro', 'games'];
+const MODULES = process.env.MODULES?.split(',') ?? ['effects', 'weather', 'emoji', 'animals', 'food', 'nature', 'space', 'icons', 'transport', 'sports', 'christmas', 'seasons', 'holidays', 'retro', 'games', 'cozy', 'notifications'];
 const ADDED = '2026-12-17';
 
 const defs = [];
